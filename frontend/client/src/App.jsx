@@ -16,6 +16,11 @@ import { useSpeech } from "./hooks/useSpeech.js";
 import { useCourtChat } from "./hooks/useCourtChat.js";
 import "./App.css";
 
+/**
+ * Root application shell managing routing, the onboarding proclamation modal,
+ * and coordination between court chat state, settings, and speech narration.
+ */
+
 export default function App() {
   const [isShopOpen, setIsShopOpen] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(() => {
