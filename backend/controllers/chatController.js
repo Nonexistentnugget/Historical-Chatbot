@@ -17,6 +17,10 @@ function getSuggestions(req, res) {
  * @route POST /api/chat
  */
 async function handleChat(req, res) {
+  if (req.body && typeof req.body === 'object' && typeof req.body.message !== 'string') {
+    return res.status(400).json({ error: 'Petition message must be a text string.' });
+  }
+
   try {
     const result = await processChatMessage(req.body);
     res.json(result);
@@ -27,3 +31,4 @@ async function handleChat(req, res) {
 }
 
 module.exports = { getSuggestions, handleChat };
+

@@ -35,5 +35,15 @@ export function useSettings() {
     setSettings((prev) => ({ ...prev, [key]: value }));
   };
 
-  return { settings, updateSetting };
+  const resetSettings = () => {
+    try {
+      localStorage.removeItem("norton_settings");
+      localStorage.removeItem("norton_onboarding_seen");
+    } catch {
+      //Ignore storage errors
+    }
+    setSettings(DEFAULT_SETTINGS);
+  };
+
+  return { settings, updateSetting, resetSettings };
 }

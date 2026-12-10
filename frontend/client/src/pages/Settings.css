@@ -5,10 +5,25 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  color: #26190d;
 }
 
+.page-seal {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Centered Imperial Ordinance Sheet */
 .settings-body {
-  padding: 20px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 840px;
+  margin: 0 auto;
+  padding: clamp(20px, 3.5vw, 34px) clamp(14px, 4vw, 28px);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -18,54 +33,116 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
+  gap: 18px;
+  padding: 15px 18px;
   background-color: #fcf7ea;
   border: 2px solid #b59e7a;
+  border-left: 5px solid #c59b27;
+  border-radius: 6px;
+  box-shadow: 0 3px 10px rgba(38, 25, 13, 0.1);
+  text-align: left;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.setting-item strong {
+.setting-item:hover {
+  border-color: #8b7355;
+  border-left-color: #c59b27;
+  box-shadow: 0 4px 14px rgba(38, 25, 13, 0.15);
+}
+
+.setting-item > div:first-child {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+/* Keep card headings block-level without breaking inline <strong> tags inside <p> */
+.setting-item > div:first-child > strong {
   display: block;
+  text-align: left;
   font-variant: small-caps;
-  font-size: 1rem;
+  font-size: 1.04rem;
+  letter-spacing: 0.6px;
   color: #162647;
 }
 
 .setting-item p {
-  margin: 3px 0 0 0;
-  font-size: 0.85rem;
+  margin: 4px 0 0 0;
+  text-align: left;
+  font-size: 0.87rem;
+  line-height: 1.48;
   color: #4a3825;
 }
 
+/* Controls: Checkboxes, Volume Slider & Dropdowns */
 .setting-item input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
   accent-color: #162647;
   cursor: pointer;
 }
 
-.setting-item select {
-  padding: 6px 10px;
-  background-color: #fbf6e9;
-  border: 1px solid #8b7355;
-  color: #26190d;
-  font-family: inherit;
+.setting-item input[type="checkbox"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
+.setting-item input[type="range"] {
+  width: 140px;
+  flex-shrink: 0;
+  accent-color: #162647;
+  cursor: pointer;
+}
+
+.setting-item input[type="range"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.setting-item select {
+  padding: 7px 12px;
+  background-color: #f7eed8;
+  border: 1px solid #8b7355;
+  border-radius: 4px;
+  color: #26190d;
+  font-family: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.setting-item select:focus {
+  outline: none;
+  border-color: #162647;
+}
+
+/* Bottom Transcript & Reset Action Bar */
 .settings-actions {
   display: flex;
-  gap: 10px;
-  margin-top: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 16px 18px;
+  background-color: #fcf7ea;
+  border: 3px double #8b7355;
+  border-radius: 6px;
+  box-shadow: 0 3px 10px rgba(38, 25, 13, 0.1);
 }
 
 .imperial-btn {
-  padding: 8px 14px;
+  padding: 9px 16px;
   background-color: #162647;
   color: #f5d77f;
   border: 1px solid #c59b27;
+  border-radius: 4px;
   font-variant: small-caps;
   font-weight: bold;
+  font-size: 0.9rem;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
   cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 .imperial-btn:hover {
@@ -75,15 +152,16 @@
 .imperial-btn.danger {
   background-color: #6b1d1d;
   color: #f5ebd6;
+  border-color: #a83232;
 }
 
-.setting-item input[type="checkbox"]:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+.imperial-btn.danger:hover {
+  background-color: #852424;
 }
 
 /* Gold Regalia Theme on Settings Page */
-body.gold-theme .setting-item {
+body.gold-theme .setting-item,
+body.gold-theme .settings-actions {
   background-color: #fbf0cf;
   border-color: #c59b27;
 }
@@ -92,16 +170,19 @@ body.gold-theme .setting-item strong {
   color: #5c3d06;
 }
 
-body.gold-theme .setting-item input[type="checkbox"] {
+body.gold-theme .setting-item input[type="checkbox"],
+body.gold-theme .setting-item input[type="range"] {
   accent-color: #c59b27;
 }
 
+/* Dark Mode */
 body.dark-mode .settings-page {
   background-color: #182032;
   color: #f5ebd6;
 }
 
-body.dark-mode .setting-item {
+body.dark-mode .setting-item,
+body.dark-mode .settings-actions {
   background-color: #222d45;
   color: #f5ebd6;
   border-color: #c59b27;
@@ -115,21 +196,38 @@ body.dark-mode .setting-item p {
   color: #d6c7a9;
 }
 
-.settings-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 20px 16px 10px;
+body.dark-mode .setting-item select {
+  background-color: #182032;
+  border-color: #46577a;
+  color: #f5ebd6;
 }
 
-.page-seal {
-  width: 64px;
-  height: 64px;
-  margin-right: 14px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+body.dark-mode .setting-item input[type="checkbox"],
+body.dark-mode .setting-item input[type="range"] {
+  accent-color: #c59b27;
 }
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .setting-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .setting-item input[type="range"] {
+    width: 100%;
+  }
+
+  .settings-actions {
+    flex-direction: column;
+  }
+
+  .settings-actions .imperial-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+
 
