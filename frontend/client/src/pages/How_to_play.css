@@ -8,7 +8,7 @@
 
 .how-to-play-header {
   background: linear-gradient(180deg, #1b2f56 0%, #12203d 100%);
-  border-bottom: 4px double #c59b27;
+  border-bottom: 4px solid #c59b27;
   box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
   color: #f5ebd6;
   padding: 16px clamp(14px, 4vw, 6%);
