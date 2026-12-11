@@ -16,6 +16,11 @@ import { useSpeech } from "./hooks/useSpeech.js";
 import { useCourtChat } from "./hooks/useCourtChat.js";
 import "./App.css";
 
+/**
+ * Root application shell managing routing, the onboarding proclamation modal,
+ * and coordination between court chat state, settings, and speech narration.
+ */
+
 export default function App() {
   const [isShopOpen, setIsShopOpen] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(() => {
@@ -28,7 +33,7 @@ export default function App() {
 
   const inputRef = useRef(null);
 
-  const { settings, updateSetting } = useSettings();
+  const { settings, updateSetting, resetSettings } = useSettings();
   const { speakReply } = useSpeech(settings.voiceNarration, settings.voiceVolume);
 
   const {
@@ -135,6 +140,7 @@ export default function App() {
               <Settings
                 settings={settings}
                 updateSetting={updateSetting}
+                onResetSettings={resetSettings}
                 messages={messages}
                 onClearChat={handleClear}
               />

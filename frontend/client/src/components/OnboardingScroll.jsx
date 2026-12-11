@@ -1,15 +1,38 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import "./OnboardingScroll.css";
 
 /**
  * Dismissible Imperial Proclamation scroll modal explaining the basics on first visit.
  */
 export default function OnboardingScroll({ isOpen, onClose }) {
+  const closeBtnRef = useRef(null);
+  const enterBtnRef = useRef(null);
+
   useEffect(() => {
     if (!isOpen) return;
+    enterBtnRef.current?.focus();
+
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (e.key === "Tab") {
+        const first = closeBtnRef.current;
+        const last = enterBtnRef.current;
+        if (!first || !last) return;
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
+
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
@@ -29,6 +52,7 @@ export default function OnboardingScroll({ isOpen, onClose }) {
 
         <div className="scroll-body">
           <button
+            ref={closeBtnRef}
             type="button"
             className="scroll-close-btn"
             onClick={onClose}
@@ -63,7 +87,12 @@ export default function OnboardingScroll({ isOpen, onClose }) {
           </ul>
 
           <div className="scroll-actions">
-            <button type="button" className="scroll-cta-btn" onClick={onClose}>
+            <button
+              ref={enterBtnRef}
+              type="button"
+              className="scroll-cta-btn"
+              onClick={onClose}
+            >
               Enter the Court
             </button>
           </div>
@@ -74,3 +103,4 @@ export default function OnboardingScroll({ isOpen, onClose }) {
     </div>
   );
 }
+

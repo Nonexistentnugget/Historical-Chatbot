@@ -79,3 +79,21 @@ html[data-text-scale="xlarge"] {
   font-size: 21px;
 }
 
+/* WCAG 2.2 AA Keyboard Focus Visibility */
+:focus-visible {
+  outline: 3px solid #c59b27;
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #162647;
+  outline-offset: 1px;
+}
+
+body.dark-mode input:focus-visible,
+body.dark-mode select:focus-visible {
+  outline-color: #f5d77f;
+}
+
+

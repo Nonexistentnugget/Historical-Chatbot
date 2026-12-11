@@ -2,6 +2,8 @@ import React from "react";
 import "./Settings.css";
 import "../components/ChatHeader.css";
 import settingsSeal from "../assets/settings-seal.svg";
+import { DEFAULT_SETTINGS } from "../hooks/useSettings.js";
+
 /**
  * @typedef {object} SettingsState
  * @property {boolean} darkMode
@@ -18,15 +20,22 @@ import settingsSeal from "../assets/settings-seal.svg";
  * @typedef {object} SettingsProps
  * @property {SettingsState} settings Current chat and display preferences.
  * @property {(key: keyof SettingsState, value: boolean | number | string | string[]) => void} updateSetting Updates one preference.
+ * @property {() => void} [onResetSettings] Clears persisted settings and unlocked items from browser storage.
  * @property {{sender: string, text: string}[]} messages Conversation messages for transcript export.
  * @property {() => void} onClearChat Clears the conversation and resets its state.
  */
 
 /**
- * Renders controls for chat preferences and conversation management.
+ * Renders controls for chat preferences, privacy disclosure, and conversation management.
  * @param {SettingsProps} props
  */
-export default function Settings({ settings, updateSetting, messages, onClearChat }) {
+export default function Settings({
+  settings,
+  updateSetting,
+  onResetSettings,
+  messages,
+  onClearChat
+}) {
   const unlocked = settings.unlockedItems || [];
   const hasGoldTheme = unlocked.includes("gold_theme");
   const hasAlcatrazTitle = unlocked.includes("title_alcatraz");
@@ -44,6 +53,23 @@ export default function Settings({ settings, updateSetting, messages, onClearCha
     a.download = "emperor-norton-transcript.txt";
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  /** Clears persisted settings and unlocked Treasury items from browser storage. */
+  const handleClearStoredSettings = () => {
+    if (onResetSettings) {
+      onResetSettings();
+      return;
+    }
+    try {
+      localStorage.removeItem("norton_settings");
+      localStorage.removeItem("norton_onboarding_seen");
+    } catch {
+      // Ignore storage errors
+    }
+    Object.entries(DEFAULT_SETTINGS).forEach(([key, value]) => {
+      updateSetting(key, value);
+    });
   };
 
   return (
@@ -167,6 +193,26 @@ export default function Settings({ settings, updateSetting, messages, onClearCha
           </div>
         </div>
 
+        <div className="setting-item">
+          <div>
+            <strong>Privacy &amp; Data Notice</strong>
+            <p>
+              Your citizen name, chat history, Imperial Favour, and Norton Dollars stay
+              in memory only and clear on reload. Only display preferences and unlocked
+              Treasury items are saved in browser storage. When optional AI replies are
+              configured, unmatched questions containing a <strong>?</strong> may be sent
+              with your title/display name and current Favour to Groq.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="imperial-btn danger"
+            onClick={handleClearStoredSettings}
+          >
+            Clear Saved Settings
+          </button>
+        </div>
+
         <div className="settings-actions">
           <button type="button" className="imperial-btn" onClick={handleDownloadTranscript}>
             Save Transcript (.txt)
@@ -179,3 +225,4 @@ export default function Settings({ settings, updateSetting, messages, onClearCha
     </div>
   );
 }
+
