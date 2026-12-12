@@ -87,6 +87,7 @@ export default function Settings({
           </div>
           <input
             type="checkbox"
+            aria-label="Royal Night Mode"
             checked={settings.darkMode}
             onChange={(e) => updateSetting("darkMode", e.target.checked)}
           />
@@ -101,6 +102,7 @@ export default function Settings({
           </div>
           <input
             type="checkbox"
+            aria-label="Imperial Gold Regalia"
             checked={Boolean(settings.goldTheme)}
             disabled={!hasGoldTheme}
             onChange={(e) => updateSetting("goldTheme", e.target.checked)}
@@ -114,6 +116,7 @@ export default function Settings({
           </div>
           <input
             type="checkbox"
+            aria-label="Speak Decrees Aloud"
             checked={settings.voiceNarration}
             onChange={(e) => updateSetting("voiceNarration", e.target.checked)}
           />
@@ -126,6 +129,7 @@ export default function Settings({
           </div>
           <input
             type="range"
+            aria-label="Voice Volume"
             min="0"
             max="1"
             step="0.1"
@@ -141,6 +145,7 @@ export default function Settings({
             <p>Scale text across the court for easier reading.</p>
           </div>
           <select
+            aria-label="Text Size"
             value={settings.textScale}
             onChange={(e) => updateSetting("textScale", e.target.value)}
           >
@@ -163,6 +168,7 @@ export default function Settings({
           </div>
           <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
             <select
+              aria-label="Imperial Title Rank"
               value={settings.titleRank}
               onChange={(e) => updateSetting("titleRank", e.target.value)}
             >
@@ -180,6 +186,7 @@ export default function Settings({
             </select>
 
             <select
+              aria-label="Imperial Title Domain"
               value={settings.titleDomain}
               onChange={(e) => updateSetting("titleDomain", e.target.value)}
             >
@@ -225,4 +232,5 @@ export default function Settings({
     </div>
   );
 }
+
 

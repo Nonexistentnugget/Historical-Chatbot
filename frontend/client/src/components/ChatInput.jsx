@@ -20,6 +20,7 @@ export default function ChatInput({
       <input
         ref={inputRef}
         type="text"
+        aria-label="Message to Emperor Norton"
         value={input}
         onChange={(e) => setInput(e.target.value)}
         maxLength={300}
@@ -50,4 +51,5 @@ export default function ChatInput({
     </form>
   );
 }
+
 

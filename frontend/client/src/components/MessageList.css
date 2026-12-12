@@ -163,7 +163,7 @@
 .message-time {
   margin-top: 4px;
   padding: 0 6px;
-  color: #72685a;
+  color: #3d3124;
   font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
 }
@@ -204,7 +204,7 @@
 
 .message-image figcaption {
   margin-top: 5px;
-  color: #72685a;
+  color: #3d3124;
   font-size: 0.78rem;
   line-height: 1.4;
 }
@@ -232,7 +232,6 @@
 .suggested-prompt:focus-visible {
   background-color: #162647;
   color: #f5d77f;
-  outline: none;
 }
 
 .suggested-prompt:disabled {
@@ -297,7 +296,7 @@ body.dark-mode .suggested-prompt:focus-visible {
 
 body.dark-mode .message-time,
 body.dark-mode .message-image figcaption {
-  color: #b7ad9a;
+  color: #d6c7a9;
 }
 
 body.dark-mode .message-row.bot .sender-tag {
