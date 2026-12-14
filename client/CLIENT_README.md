@@ -8,7 +8,7 @@ React + Vite single-page application featuring an 1860s San Francisco broadsheet
    ```bash
    npm install
    ```
-2. Start the Vite development server (connects to the backend on `http://localhost:5000`):
+2. Start the Vite development server (connects to the backend on `http://localhost:5001`):
    ```bash
    npm run dev
    ```
