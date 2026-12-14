@@ -11,7 +11,7 @@ Layered Node.js and Express REST API powering Emperor Norton I's deterministic r
 2. Ensure `.env` is present in `server/` (included in submission):
    ```env
    GROQ_API_KEY=your_groq_api_key_here
-   PORT=5000
+   PORT=5001
    ```
    *(Note: If `GROQ_API_KEY` is omitted, the server still runs fully using deterministic fallback replies.)*
 3. Start the server:
