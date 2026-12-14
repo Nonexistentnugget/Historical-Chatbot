@@ -24,7 +24,7 @@ Despite having no formal political power, he became a celebrated local figure in
 
 ## Quick Start
 
-1. **Start the Express Backend** (runs on `http://localhost:5000`):
+1. **Start the Express Backend** (runs on `http://localhost:5001`):
    ```bash
    cd server
    npm install
