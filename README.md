@@ -15,37 +15,27 @@ Despite having no formal political power, he became a celebrated local figure in
 
 ---
 
-## Getting Started (Local Setup)
+## Project Structure
 
-### Prerequisites
-Make sure you have **Node.js** and **npm** installed on your machine.
+- `client/` — React + Vite single-page frontend (`CLIENT_README.md`)
+- `server/` — Node.js + Express REST API (`SERVER_README.md`)
+- `planning/` — Wireframes and design documentation
+- `testing/` — Automated test traceability matrix (`automated-test-coverage.md`) and manual test log (`manual-test-log.md`)
 
-### Installation & Running the App
+## Quick Start
 
-1. **Clone the repository:**
-
-2. **Install backend dependencies and start the Express server:**
+1. **Start the Express Backend** (runs on `http://localhost:5000`):
    ```bash
+   cd server
    npm install
-   cd backend
    npm start
    ```
-   The server should now be running at `http://localhost:5000`.
 
-3. **Install frontend dependencies and start the development server:**
-   Open a **new terminal**, navigate to the frontend folder, and run:
+2. **Start the React Frontend** (runs on `http://localhost:5173`):
    ```bash
-   cd frontend/client
+   cd client
    npm install
    npm run dev
    ```
-4. **Setting up the External LLM (*Optional*)**
-   Create a new file in the backend folder called **.env** And create the following variable:
-   ```bash
-   GROQ_API_URL = 'YOUR API KEY HERE'
-   ```
-   (get an API key via groqcloud.com)
 
-4. **Open in your browser:**
-   Click on or visit the local URL shown in your terminal (`http://localhost:5173`).
-
+3. Open `http://localhost:5173` in your browser.
